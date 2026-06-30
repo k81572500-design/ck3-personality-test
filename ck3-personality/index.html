@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CK3 性格测试 — 探索你的统治者人格</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 首页 -->
+    <section id="page-home" class="page">
+      <div class="parchment-container">
+        <div class="ornament-top"></div>
+        <h1 class="main-title">统治者人格测试</h1>
+        <p class="subtitle">Crusader Kings III · 性格特质鉴定</p>
+        <div class="divider"></div>
+        <p class="intro-text">
+          在这片动荡的中世纪大陆，每位统治者都有其独特的性格。<br>
+          回答 50 道情景题，揭示你灵魂深处的三个核心特质。
+        </p>
+        <button id="btn-start" class="btn-medieval">开始测试</button>
+        <div class="ornament-bottom"></div>
+      </div>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="page-quiz" class="page" style="display:none">
+      <div class="quiz-header">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-text" id="progress-text">1 / 50</span>
+      </div>
+      <div class="parchment-container quiz-scroll">
+        <div class="scenario-text" id="scenario-text"></div>
+        <div class="quiz-options">
+          <button class="btn-option btn-option-a" id="btn-option-a"></button>
+          <div class="option-divider">VS</div>
+          <button class="btn-option btn-option-b" id="btn-option-b"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="page-result" class="page" style="display:none">
+      <div class="parchment-container">
+        <h2 class="section-title">你的核心性格特质</h2>
+        <div class="divider"></div>
+        <div id="top-traits" class="top-traits"></div>
+        <div class="divider"></div>
+        <h3 class="section-subtitle">完整维度分析</h3>
+        <div id="all-dimensions" class="all-dimensions"></div>
+        <div class="result-actions">
+          <button id="btn-card" class="btn-medieval">查看性格卡</button>
+          <button id="btn-retry" class="btn-medieval secondary">重新测试</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 性格卡 -->
+    <section id="page-card" class="page" style="display:none">
+      <div id="character-card" class="character-card">
+        <div class="card-inner">
+          <div class="card-seal"></div>
+          <h2 class="card-title">统治者性格鉴定书</h2>
+          <div class="divider"></div>
+          <div id="card-traits" class="card-traits"></div>
+          <div class="divider"></div>
+          <p class="card-footer">Crusader Kings III · Personality Test</p>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button id="btn-save" class="btn-medieval">保存图片</button>
+        <button id="btn-share" class="btn-medieval secondary">分享</button>
+        <button id="btn-stats" class="btn-medieval secondary">查看统计</button>
+      </div>
+    </section>
+
+    <!-- 统计页 -->
+    <section id="page-stats" class="page" style="display:none">
+      <div class="parchment-container">
+        <h2 class="section-title">全球统治者统计</h2>
+        <div class="divider"></div>
+        <div id="stats-chart" class="stats-chart"></div>
+        <div class="divider"></div>
+        <h3 class="section-subtitle">你的测试历史</h3>
+        <div id="history-list" class="history-list"></div>
+        <div class="result-actions">
+          <button id="btn-back-from-stats" class="btn-medieval">返回结果</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
